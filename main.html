@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ki Hajar Dewantara — Bapak Pendidikan Indonesia</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Lora:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+<style>
+  :root {
+    --gold:    #C8973A;
+    --gold2:   #E8B84B;
+    --dark:    #0E0A05;
+    --dark2:   #1A130A;
+    --dark3:   #241A0E;
+    --cream:   #F5EDD8;
+    --cream2:  #EDE0C4;
+    --rust:    #8B3A1A;
+    --rust2:   #A84822;
+    --teal:    #2A5C5A;
+    --text:    #F0E6CC;
+    --muted:   #B8A882;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--dark);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    position: fixed; width: 12px; height: 12px;
+    background: var(--gold); border-radius: 50%;
+    pointer-events: none; z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s;
+  }
+  .cursor-ring {
+    position: fixed; width: 36px; height: 36px;
+    border: 1px solid var(--gold); border-radius: 50%;
+    pointer-events: none; z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: all 0.18s ease;
+    opacity: 0.5;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--dark); }
+  ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+
+  /* ======= ORNAMENT BACKGROUND ======= */
+  .ornament-bg {
+    position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background:
+      radial-gradient(ellipse 60% 40% at 20% 20%, rgba(200,151,58,0.06) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 50% at 80% 80%, rgba(139,58,26,0.08) 0%, transparent 70%);
+  }
+
+  /* ======= NAV ======= */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 4vw;
+    background: linear-gradient(to bottom, rgba(14,10,5,0.95), transparent);
+    backdrop-filter: blur(2px);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem; letter-spacing: 0.15em;
+    color: var(--gold); text-transform: uppercase;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--muted); text-decoration: none;
+    font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* ======= HERO ======= */
+  #hero {
+    position: relative; min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center; overflow: hidden;
+    padding: 0 4vw;
+  }
+
+  .hero-bg-text {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(6rem, 18vw, 18rem);
+    font-weight: 900; color: transparent;
+    -webkit-text-stroke: 1px rgba(200,151,58,0.08);
+    letter-spacing: -0.05em; white-space: nowrap;
+    pointer-events: none; user-select: none;
+  }
+
+  /* Decorative lines */
+  .deco-line {
+    position: absolute; background: var(--gold);
+    opacity: 0.3;
+  }
+  .deco-line-h { height: 1px; width: 30vw; }
+  .deco-line-v { width: 1px; height: 30vh; }
+
+  /* Photo frame */
+  .hero-photo-wrap {
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+    z-index: 2;
+  }
+  .hero-photo-frame {
+    position: relative;
+    width: clamp(240px, 36vw, 460px);
+    aspect-ratio: 3/4;
+  }
+  .photo-border-outer {
+    position: absolute; inset: -16px;
+    border: 1px solid rgba(200,151,58,0.4);
+  }
+  .photo-border-inner {
+    position: absolute; inset: -8px;
+    border: 1px solid rgba(200,151,58,0.2);
+  }
+  .photo-corner {
+    position: absolute; width: 28px; height: 28px;
+    border-color: var(--gold); border-style: solid; opacity: 0.8;
+  }
+  .photo-corner.tl { top: -16px; left: -16px; border-width: 2px 0 0 2px; }
+  .photo-corner.tr { top: -16px; right: -16px; border-width: 2px 2px 0 0; }
+  .photo-corner.bl { bottom: -16px; left: -16px; border-width: 0 0 2px 2px; }
+  .photo-corner.br { bottom: -16px; right: -16px; border-width: 0 2px 2px 0; }
+
+  .hero-photo-frame img {
+    width: 100%; height: 100%;
+    object-fit: cover; object-position: top center;
+    filter: sepia(30%) contrast(1.1) brightness(0.9);
+    display: block;
+  }
+  .photo-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to bottom, transparent 50%, rgba(14,10,5,0.6) 100%);
+  }
+  .photo-year {
+    position: absolute; bottom: -2rem; right: -2rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem; font-weight: 900;
+    color: transparent; -webkit-text-stroke: 1px var(--gold);
+    opacity: 0.5; line-height: 1;
+  }
+
+  /* Hero text */
+  .hero-content {
+    position: relative; z-index: 2;
+    padding: 2rem 0 2rem 4vw;
+  }
+  .hero-label {
+    font-size: 0.7rem; letter-spacing: 0.3em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .hero-label::before {
+    content: ''; display: block;
+    width: 40px; height: 1px; background: var(--gold);
+  }
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 5vw, 5rem);
+    font-weight: 900; line-height: 1.05;
+    color: var(--cream);
+    margin-bottom: 0.3rem;
+  }
+  .hero-name .accent { color: var(--gold); }
+  .hero-subtitle {
+    font-family: 'Lora', serif; font-style: italic;
+    font-size: clamp(0.85rem, 1.5vw, 1.1rem);
+    color: var(--muted); margin-bottom: 2.5rem;
+    letter-spacing: 0.05em;
+  }
+  .hero-divider {
+    display: flex; align-items: center; gap: 1rem;
+    margin-bottom: 2rem;
+  }
+  .hero-divider span { width: 60px; height: 1px; background: var(--gold); opacity: 0.5; }
+  .hero-divider .ornament {
+    font-size: 1.2rem; color: var(--gold); opacity: 0.7;
+  }
+  .hero-quote {
+    font-family: 'Lora', serif; font-style: italic;
+    font-size: clamp(1.1rem, 2vw, 1.5rem);
+    line-height: 1.7; color: var(--cream2);
+    max-width: 480px;
+    position: relative; padding-left: 1.5rem;
+    border-left: 2px solid var(--gold);
+    margin-bottom: 2.5rem;
+  }
+  .hero-quote em { color: var(--gold); font-style: normal; font-weight: 600; }
+  .hero-dates {
+    display: flex; gap: 2rem;
+  }
+  .hero-date-item label {
+    display: block; font-size: 0.65rem; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--muted); margin-bottom: 0.3rem;
+  }
+  .hero-date-item span {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; color: var(--gold);
+  }
+
+  /* Scroll indicator */
+  .scroll-indicator {
+    position: absolute; bottom: 2rem; left: 50%;
+    transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    z-index: 10;
+  }
+  .scroll-indicator span {
+    font-size: 0.6rem; letter-spacing: 0.25em;
+    text-transform: uppercase; color: var(--muted);
+  }
+  .scroll-line {
+    width: 1px; height: 50px; background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollAnim 2s ease-in-out infinite;
+  }
+  @keyframes scrollAnim {
+    0%, 100% { opacity: 0.3; transform: scaleY(1); transform-origin: top; }
+    50% { opacity: 1; }
+  }
+
+  /* ======= SECTION BASE ======= */
+  section { position: relative; z-index: 1; }
+
+  .section-eyebrow {
+    font-size: 0.65rem; letter-spacing: 0.35em;
+    text-transform: uppercase; color: var(--gold);
+    display: flex; align-items: center; gap: 1rem;
+    margin-bottom: 1rem;
+  }
+  .section-eyebrow::after {
+    content: ''; flex: 1; max-width: 60px;
+    height: 1px; background: var(--gold); opacity: 0.5;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 900; line-height: 1.1;
+    color: var(--cream);
+  }
+  .section-title .gold { color: var(--gold); }
+
+  /* ======= BIOGRAPHY ======= */
+  #biography {
+    padding: 8rem 4vw;
+    background: var(--dark2);
+  }
+  .bio-layout {
+    display: grid; grid-template-columns: 1fr 1.5fr;
+    gap: 6vw; align-items: start;
+    max-width: 1200px; margin: 0 auto;
+  }
+  .bio-left { position: sticky; top: 6rem; }
+  .bio-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 8rem; font-weight: 900;
+    color: transparent; -webkit-text-stroke: 1px rgba(200,151,58,0.15);
+    line-height: 1; margin-bottom: -1rem;
+    user-select: none;
+  }
+  .bio-timeline {
+    margin-top: 3rem; display: flex; flex-direction: column; gap: 0;
+  }
+  .bio-tl-item {
+    display: flex; gap: 1.2rem; align-items: flex-start;
+    padding-bottom: 1.8rem; position: relative;
+  }
+  .bio-tl-item:not(:last-child)::after {
+    content: ''; position: absolute;
+    left: 0.75rem; top: 1.5rem; bottom: 0;
+    width: 1px; background: rgba(200,151,58,0.2);
+  }
+  .bio-tl-dot {
+    width: 1.5rem; height: 1.5rem; border-radius: 50%;
+    border: 1px solid var(--gold); background: var(--dark2);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; margin-top: 0.1rem;
+  }
+  .bio-tl-dot::after {
+    content: ''; width: 6px; height: 6px;
+    border-radius: 50%; background: var(--gold);
+  }
+  .bio-tl-year {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.75rem; color: var(--gold);
+    font-weight: 700; margin-bottom: 0.2rem;
+    letter-spacing: 0.05em;
+  }
+  .bio-tl-text { font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
+
+  .bio-right {}
+  .bio-intro {
+    font-family: 'Lora', serif; font-style: italic;
+    font-size: clamp(1.1rem, 1.8vw, 1.4rem);
+    line-height: 1.8; color: var(--cream2);
+    margin-bottom: 2rem; padding-bottom: 2rem;
+    border-bottom: 1px solid rgba(200,151,58,0.15);
+  }
+  .bio-body p {
+    font-size: 0.95rem; line-height: 1.9;
+    color: var(--muted); margin-bottom: 1.4rem;
+  }
+  .bio-body p strong { color: var(--cream); font-weight: 500; }
+  .bio-highlight {
+    background: rgba(200,151,58,0.06);
+    border-left: 2px solid var(--gold);
+    padding: 1.2rem 1.5rem; margin: 2rem 0;
+    border-radius: 0 4px 4px 0;
+  }
+  .bio-highlight p {
+    font-family: 'Lora', serif; font-style: italic;
+    font-size: 1.05rem; color: var(--cream2) !important;
+    margin: 0 !important;
+  }
+
+  /* ======= IMPACT ======= */
+  #impact {
+    padding: 8rem 4vw;
+    background: var(--dark);
+    overflow: hidden;
+  }
+  .impact-header {
+    max-width: 1200px; margin: 0 auto 5rem;
+    display: flex; justify-content: space-between; align-items: flex-end;
+    flex-wrap: wrap; gap: 2rem;
+  }
+  .impact-count {
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem; font-weight: 900;
+    color: transparent; -webkit-text-stroke: 1px rgba(200,151,58,0.25);
+    line-height: 1;
+  }
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    max-width: 1200px; margin: 0 auto;
+  }
+  .impact-card {
+    background: var(--dark2);
+    border: 1px solid rgba(200,151,58,0.12);
+    border-radius: 2px;
+    padding: 2.5rem 2rem;
+    position: relative; overflow: hidden;
+    transition: border-color 0.4s, transform 0.4s;
+    cursor: default;
+  }
+  .impact-card::before {
+    content: ''; position: absolute;
+    inset: 0; background: linear-gradient(135deg, rgba(200,151,58,0.04) 0%, transparent 60%);
+    opacity: 0; transition: opacity 0.4s;
+  }
+  .impact-card:hover { border-color: rgba(200,151,58,0.4); transform: translateY(-4px); }
+  .impact-card:hover::before { opacity: 1; }
+  .card-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem; font-weight: 900;
+    color: transparent; -webkit-text-stroke: 1px rgba(200,151,58,0.2);
+    line-height: 1; margin-bottom: 0.5rem;
+    user-select: none;
+  }
+  .card-icon {
+    font-size: 2rem; margin-bottom: 1rem;
+    display: block;
+  }
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem; font-weight: 700;
+    color: var(--cream); margin-bottom: 0.75rem;
+    line-height: 1.3;
+  }
+  .card-body {
+    font-size: 0.88rem; line-height: 1.8;
+    color: var(--muted);
+  }
+  .card-tag {
+    display: inline-block; margin-top: 1.2rem;
+    font-size: 0.65rem; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--gold);
+    padding: 0.3rem 0.8rem;
+    border: 1px solid rgba(200,151,58,0.3);
+  }
+
+  /* Featured card */
+  .impact-card.featured {
+    grid-column: span 2;
+    background: linear-gradient(135deg, rgba(200,151,58,0.08) 0%, var(--dark2) 50%);
+    border-color: rgba(200,151,58,0.25);
+  }
+  .impact-card.featured .card-title { font-size: 1.6rem; }
+  .impact-card.featured .card-body { font-size: 0.95rem; max-width: 500px; }
+
+  /* ======= QUOTE BREAKER ======= */
+  #quote-break {
+    padding: 7rem 4vw;
+    background: var(--dark3);
+    text-align: center; overflow: hidden;
+    position: relative;
+  }
+  .qb-ornament {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(5rem, 15vw, 12rem);
+    font-weight: 900; line-height: 1;
+    color: transparent; -webkit-text-stroke: 1px rgba(200,151,58,0.06);
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    white-space: nowrap; pointer-events: none;
+  }
+  .qb-inner { position: relative; z-index: 1; max-width: 800px; margin: 0 auto; }
+  .qb-mark {
+    font-family: 'Playfair Display', serif;
+    font-size: 6rem; line-height: 0.5;
+    color: var(--gold); opacity: 0.3;
+    display: block; margin-bottom: 1rem;
+  }
+  .qb-quote {
+    font-family: 'Playfair Display', serif; font-style: italic;
+    font-size: clamp(1.5rem, 3.5vw, 2.8rem);
+    line-height: 1.5; color: var(--cream);
+    margin-bottom: 2rem;
+  }
+  .qb-quote .hl { color: var(--gold); }
+  .qb-attr {
+    font-size: 0.75rem; letter-spacing: 0.25em;
+    text-transform: uppercase; color: var(--muted);
+  }
+
+  /* ======= FOOTER ======= */
+  footer {
+    padding: 4rem 4vw 2rem;
+    background: var(--dark);
+    border-top: 1px solid rgba(200,151,58,0.1);
+  }
+  .footer-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 2rem; margin-bottom: 3rem;
+  }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; font-weight: 900;
+    color: var(--cream);
+  }
+  .footer-logo span { color: var(--gold); }
+  .footer-tagline { font-size: 0.8rem; color: var(--muted); margin-top: 0.3rem; }
+  .footer-nav { display: flex; gap: 2rem; flex-wrap: wrap; }
+  .footer-nav a {
+    font-size: 0.78rem; color: var(--muted);
+    text-decoration: none; transition: color 0.3s;
+    letter-spacing: 0.05em;
+  }
+  .footer-nav a:hover { color: var(--gold); }
+  .footer-bottom {
+    max-width: 1200px; margin: 0 auto;
+    padding-top: 1.5rem; border-top: 1px solid rgba(200,151,58,0.08);
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+    font-size: 0.72rem; color: rgba(184,168,130,0.4);
+    letter-spacing: 0.05em;
+  }
+
+  /* ======= PARTICLES ======= */
+  #particles-canvas {
+    position: fixed; inset: 0;
+    pointer-events: none; z-index: 0;
+    opacity: 0.4;
+  }
+
+  /* ======= REVEAL ANIMATIONS ======= */
+  .reveal { opacity: 0; transform: translateY(30px); }
+  .reveal-left { opacity: 0; transform: translateX(-40px); }
+  .reveal-right { opacity: 0; transform: translateX(40px); }
+
+  /* ======= RESPONSIVE ======= */
+  @media (max-width: 900px) {
+    #hero { grid-template-columns: 1fr; padding-top: 8rem; min-height: auto; }
+    .hero-photo-wrap { order: -1; margin-bottom: 2rem; }
+    .hero-photo-frame { width: clamp(180px, 55vw, 280px); }
+    .hero-content { padding: 0; text-align: center; }
+    .hero-label { justify-content: center; }
+    .hero-label::before { display: none; }
+    .hero-quote { margin: 0 auto 2rem; text-align: left; }
+    .hero-dates { justify-content: center; }
+    .bio-layout { grid-template-columns: 1fr; }
+    .bio-left { position: static; }
+    .bio-number { font-size: 5rem; }
+    .cards-grid { grid-template-columns: 1fr; }
+    .impact-card.featured { grid-column: span 1; }
+    .impact-header { flex-direction: column; align-items: flex-start; }
+    nav { padding: 1rem 4vw; }
+    .nav-links { display: none; }
+    .photo-year { font-size: 2.5rem; bottom: -1rem; right: -0.5rem; }
+  }
+
+  @media (max-width: 600px) {
+    #biography, #impact, #quote-break { padding: 5rem 4vw; }
+    .hero-photo-frame { width: 70vw; }
+    .qb-quote { font-size: 1.3rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Custom cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursor-ring"></div>
+
+<!-- Particles canvas -->
+<canvas id="particles-canvas"></canvas>
+
+<!-- Background ornament -->
+<div class="ornament-bg"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-logo">Tribute · KHD</div>
+  <ul class="nav-links">
+    <li><a href="#hero">Beranda</a></li>
+    <li><a href="#biography">Biografi</a></li>
+    <li><a href="#impact">Warisan</a></li>
+    <li><a href="#quote-break">Filosofi</a></li>
+  </ul>
+</nav>
+
+<!-- ======= HERO ======= -->
+<section id="hero">
+  <div class="hero-bg-text">GURU</div>
+
+  <!-- Decorative lines -->
+  <div class="deco-line deco-line-h" style="top:30%;right:0;transform:translateY(-50%)"></div>
+  <div class="deco-line deco-line-v" style="top:0;left:50%;transform:translateX(-50%)"></div>
+
+  <!-- Photo -->
+  <div class="hero-photo-wrap" id="hero-photo">
+    <div class="hero-photo-frame">
+      <div class="photo-border-outer"></div>
+      <div class="photo-border-inner"></div>
+      <div class="photo-corner tl"></div>
+      <div class="photo-corner tr"></div>
+      <div class="photo-corner bl"></div>
+      <div class="photo-corner br"></div>
+      <img
+        src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Ki_Hajar_Dewantara.jpg/400px-Ki_Hajar_Dewantara.jpg"
+        alt="Ki Hajar Dewantara"
+        onerror="this.style.display='none'; this.parentElement.style.background='#241A0E'; this.parentElement.innerHTML += '<div style=\'position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:Playfair Display,serif;font-size:5rem;font-weight:900;color:rgba(200,151,58,0.3)\'>KHD</div>'"
+      >
+      <div class="photo-overlay"></div>
+      <div class="photo-year">1889</div>
+    </div>
+  </div>
+
+  <!-- Text -->
+  <div class="hero-content" id="hero-text">
+    <div class="hero-label" id="hero-label">Pahlawan Pendidikan Indonesia</div>
+    <h1 class="hero-name" id="hero-name">
+      Ki <span class="accent">Hajar</span><br>Dewantara
+    </h1>
+    <p class="hero-subtitle" id="hero-sub">Raden Mas Soewardi Soerjaningrat · 1889 – 1959</p>
+
+    <div class="hero-divider" id="hero-div">
+      <span></span>
+      <span class="ornament">✦</span>
+      <span></span>
+    </div>
+
+    <blockquote class="hero-quote" id="hero-quote">
+      "<em>Ing ngarso sung tulodo,</em> ing madyo mangun karso,
+      <em>tut wuri handayani.</em>"
+      <br><br>
+      <span style="font-size:0.85rem; color:var(--muted); font-style:normal;">
+        — Semboyan Taman Siswa, 1922
+      </span>
+    </blockquote>
+
+    <div class="hero-dates" id="hero-dates">
+      <div class="hero-date-item">
+        <label>Lahir</label>
+        <span>2 Mei 1889</span>
+      </div>
+      <div class="hero-date-item">
+        <label>Wafat</label>
+        <span>26 April 1959</span>
+      </div>
+      <div class="hero-date-item">
+        <label>Hari Pendidikan</label>
+        <span>2 Mei</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-indicator">
+    <span>Gulir</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ======= BIOGRAPHY ======= -->
+<section id="biography">
+  <div class="bio-layout">
+    <!-- Left: sticky info -->
+    <div class="bio-left">
+      <div class="bio-number reveal">02</div>
+      <div class="section-eyebrow reveal">Biografi</div>
+      <h2 class="section-title reveal">Perjalanan <span class="gold">Hidup</span></h2>
+
+      <div class="bio-timeline" style="margin-top:3rem">
+        <div class="bio-tl-item reveal">
+          <div class="bio-tl-dot"></div>
+          <div>
+            <div class="bio-tl-year">1889</div>
+            <div class="bio-tl-text">Lahir di Pakualaman, Yogyakarta sebagai bangsawan Jawa</div>
+          </div>
+        </div>
+        <div class="bio-tl-item reveal">
+          <div class="bio-tl-dot"></div>
+          <div>
+            <div class="bio-tl-year">1907</div>
+            <div class="bio-tl-text">Belajar di STOVIA (School tot Opleiding van Inlandsche Artsen), Batavia</div>
+          </div>
+        </div>
+        <div class="bio-tl-item reveal">
+          <div class="bio-tl-dot"></div>
+          <div>
+            <div class="bio-tl-year">1912</div>
+            <div class="bio-tl-text">Mendirikan Indische Partij bersama Douwes Dekker dan Tjipto Mangoenkoesoemo</div>
+          </div>
+        </div>
+        <div class="bio-tl-item reveal">
+          <div class="bio-tl-dot"></div>
+          <div>
+            <div class="bio-tl-year">1913</div>
+            <div class="bio-tl-text">Diasingkan ke Belanda, menggunakan nama "Ki Hajar Dewantara"</div>
+          </div>
+        </div>
+        <div class="bio-tl-item reveal">
+          <div class="bio-tl-dot"></div>
+          <div>
+            <div class="bio-tl-year">1922</div>
+            <div class="bio-tl-text">Mendirikan Perguruan Taman Siswa di Yogyakarta</div>
+          </div>
+        </div>
+        <div class="bio-tl-item reveal">
+          <div class="bio-tl-dot"></div>
+          <div>
+            <div class="bio-tl-year">1945</div>
+            <div class="bio-tl-text">Menjadi Menteri Pendidikan pertama Republik Indonesia</div>
+          </div>
+        </div>
+        <div class="bio-tl-item reveal">
+          <div class="bio-tl-dot"></div>
+          <div>
+            <div class="bio-tl-year">1959</div>
+            <div class="bio-tl-text">Wafat, dikenang sebagai Bapak Pendidikan Nasional Indonesia</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: body text -->
+    <div class="bio-right">
+      <p class="bio-intro reveal">
+        Seorang bangsawan yang menanggalkan gelarnya, seorang pejuang yang mengangkat pena sebagai senjata, dan seorang guru yang mendedikasikan seluruh hidupnya demi satu cita-cita: <strong>memerdekakan pikiran bangsa Indonesia</strong>.
+      </p>
+      <div class="bio-body">
+        <p class="reveal">
+          Raden Mas Soewardi Soerjaningrat lahir pada 2 Mei 1889 di lingkungan keraton Pakualaman, Yogyakarta. Terlahir sebagai bangsawan, ia bisa saja menjalani hidup nyaman di bawah naungan istana. Namun jiwa pemberontaknya justru membuatnya melepas gelar kebangsawanan dan memilih jalan yang lebih berkelok namun penuh makna.
+        </p>
+        <p class="reveal">
+          Masa mudanya dihabiskan di Batavia untuk belajar kedokteran di STOVIA, tempat di mana api nasionalisme menyala di hatinya. Ia bertemu dengan para pemuda terdidik yang sama-sama merasakan ketidakadilan kolonialisme Belanda terhadap rakyat Nusantara.
+        </p>
+
+        <div class="bio-highlight reveal">
+          <p>"Als ik eens Nederlander was" (Seandainya Aku Seorang Belanda) — sebuah artikel yang ditulis pada 1913 — membuat pemerintah kolonial Belanda murka dan mengasingkannya ke Eropa. Namun pengasingan itu justru menjadi sekolah terbaiknya.</p>
+        </div>
+
+        <p class="reveal">
+          Di Belanda, ia mempelajari ilmu pendidikan dari pemikir-pemikir besar dunia seperti <strong>Froebel, Montessori, dan Rabindranath Tagore</strong>. Ia menyerap filsafat pendidikan Barat namun tidak lupa mengakarkannya pada kearifan budaya Jawa dan Nusantara.
+        </p>
+        <p class="reveal">
+          Sekembalinya ke tanah air tahun 1919, ia mewujudkan semua gagasannya. Pada 3 Juli 1922, berdirilah <strong>Perguruan Taman Siswa</strong> di Yogyakarta — sebuah lembaga pendidikan yang menolak sistem kolonial dan mengajarkan nilai kemandirian, kebudayaan, dan kebangsaan.
+        </p>
+        <p class="reveal">
+          Ia percaya bahwa pendidikan sejati bukan sekadar transfer ilmu, melainkan proses memerdekakan manusia — memberi bekal akal, budi, dan keterampilan untuk menentukan nasibnya sendiri. Keyakinan itulah yang menjadikannya jauh melampaui zamannya.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= IMPACT ======= -->
+<section id="impact">
+  <div class="impact-header">
+    <div>
+      <div class="section-eyebrow reveal">Warisan Pendidikan</div>
+      <h2 class="section-title reveal">Dampak yang <span class="gold">Abadi</span></h2>
+    </div>
+    <div class="impact-count reveal">05</div>
+  </div>
+
+  <div class="cards-grid">
+    <!-- Featured card -->
+    <div class="impact-card featured reveal">
+      <div class="card-number">01</div>
+      <span class="card-icon">🏫</span>
+      <h3 class="card-title">Taman Siswa — Fondasi Pendidikan Nasional</h3>
+      <p class="card-body">
+        Berdiri sejak 1922, Taman Siswa menjadi model pendidikan nasional pertama yang bebas dari doktrin kolonial. Sistemnya yang humanis dan berbasis budaya lokal menjadi inspirasi Sistem Pendidikan Nasional Indonesia hingga hari ini. Lebih dari 300 sekolah Taman Siswa pernah beroperasi di seluruh nusantara.
+      </p>
+      <span class="card-tag">Pendidikan Nasional</span>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="impact-card reveal">
+      <div class="card-number">02</div>
+      <span class="card-icon">📖</span>
+      <h3 class="card-title">Trilogi Kepemimpinan Pendidikan</h3>
+      <p class="card-body">
+        "Ing ngarso sung tulodo, ing madyo mangun karso, tut wuri handayani" — tiga prinsip kepemimpinan guru yang hingga kini menjadi semboyan Kementerian Pendidikan RI dan digunakan dalam sistem pendidikan nasional.
+      </p>
+      <span class="card-tag">Filosofi Guru</span>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="impact-card reveal">
+      <div class="card-number">03</div>
+      <span class="card-icon">⚖️</span>
+      <h3 class="card-title">Pendidikan sebagai Hak, Bukan Privilese</h3>
+      <p class="card-body">
+        Ia dengan berani membuka sekolah untuk rakyat jelata di era kolonial, menentang sistem yang hanya memperbolehkan elite dan anak-anak Eropa mengenyam pendidikan. Gagasannya menjadi landasan Pasal 31 UUD 1945 tentang hak pendidikan untuk semua warga negara.
+      </p>
+      <span class="card-tag">Keadilan Pendidikan</span>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="impact-card reveal">
+      <div class="card-number">04</div>
+      <span class="card-icon">🌿</span>
+      <h3 class="card-title">Pendidikan Berbasis Budaya Lokal</h3>
+      <p class="card-body">
+        Ia menolak westernisasi buta dan menekankan pentingnya mengintegrasikan kearifan budaya lokal dalam proses belajar-mengajar. Konsep ini menjadi cikal bakal pendidikan multikultural dan pendidikan berkarakter di Indonesia.
+      </p>
+      <span class="card-tag">Kebudayaan</span>
+    </div>
+
+    <!-- Card 5 -->
+    <div class="impact-card reveal">
+      <div class="card-number">05</div>
+      <span class="card-icon">🗓️</span>
+      <h3 class="card-title">Hari Pendidikan Nasional</h3>
+      <p class="card-body">
+        Tanggal lahirnya, 2 Mei, ditetapkan sebagai Hari Pendidikan Nasional (Hardiknas) melalui Keppres No. 316 Tahun 1959. Setiap tahun, bangsa Indonesia memperingati perjuangannya sebagai pengingat bahwa pendidikan adalah jantung pembangunan bangsa.
+      </p>
+      <span class="card-tag">Warisan Nasional</span>
+    </div>
+  </div>
+</section>
+
+<!-- ======= QUOTE BREAK ======= -->
+<section id="quote-break">
+  <div class="qb-ornament">MERDEKA</div>
+  <div class="qb-inner">
+    <span class="qb-mark">"</span>
+    <p class="qb-quote reveal">
+      "Setiap orang menjadi <span class="hl">guru</span>, setiap rumah menjadi <span class="hl">sekolah</span>."
+    </p>
+    <p class="qb-attr reveal">— Ki Hajar Dewantara</p>
+  </div>
+</section>
+
+<!-- ======= FOOTER ======= -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-logo">Ki <span>Hajar</span> Dewantara</div>
+      <div class="footer-tagline">Bapak Pendidikan Nasional Indonesia · 1889 – 1959</div>
+    </div>
+    <nav class="footer-nav">
+      <a href="#hero">Beranda</a>
+      <a href="#biography">Biografi</a>
+      <a href="#impact">Warisan</a>
+      <a href="#quote-break">Filosofi</a>
+    </nav>
+  </div>
+  <div class="footer-bottom">
+    <span>Dibuat dengan penghormatan · Tribute Page</span>
+    <span>Tut Wuri Handayani ✦</span>
+  </div>
+</footer>
+
+<script>
+/* ===== CURSOR ===== */
+const cur = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+let mx = 0, my = 0, rx = 0, ry = 0;
+document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+function animCursor() {
+  rx += (mx - rx) * 0.15; ry += (my - ry) * 0.15;
+  cur.style.left = mx + 'px'; cur.style.top = my + 'px';
+  ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+  requestAnimationFrame(animCursor);
+}
+animCursor();
+document.querySelectorAll('a, button, .impact-card').forEach(el => {
+  el.addEventListener('mouseenter', () => { ring.style.transform = 'translate(-50%,-50%) scale(1.8)'; ring.style.opacity = '0.8'; });
+  el.addEventListener('mouseleave', () => { ring.style.transform = 'translate(-50%,-50%) scale(1)'; ring.style.opacity = '0.5'; });
+});
+
+/* ===== PARTICLES ===== */
+const canvas = document.getElementById('particles-canvas');
+const ctx = canvas.getContext('2d');
+let W, H, particles = [];
+function resize() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
+resize(); window.addEventListener('resize', resize);
+for (let i = 0; i < 60; i++) particles.push({
+  x: Math.random() * 2000, y: Math.random() * 1200,
+  r: Math.random() * 1.5 + 0.3,
+  vx: (Math.random() - 0.5) * 0.15, vy: -Math.random() * 0.3 - 0.1,
+  a: Math.random() * 0.5 + 0.1
+});
+function drawParticles() {
+  ctx.clearRect(0, 0, W, H);
+  particles.forEach(p => {
+    ctx.beginPath(); ctx.arc(p.x % W, p.y, p.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(200,151,58,${p.a})`; ctx.fill();
+    p.x += p.vx; p.y += p.vy;
+    if (p.y < -5) { p.y = H + 5; p.x = Math.random() * W; }
+  });
+  requestAnimationFrame(drawParticles);
+}
+drawParticles();
+
+/* ===== HERO ENTRANCE ===== */
+window.addEventListener('load', () => {
+  anime.set(['#hero-label','#hero-name','#hero-sub','#hero-div','#hero-quote','#hero-dates'], { opacity: 0, translateY: 30 });
+  anime.set('#hero-photo', { opacity: 0, scale: 0.9 });
+  const tl = anime.timeline({ easing: 'easeOutExpo' });
+  tl.add({ targets: '#hero-photo', opacity: [0,1], scale: [0.9,1], duration: 1200 })
+    .add({ targets: '#hero-label', opacity: [0,1], translateY: [30,0], duration: 700 }, '-=600')
+    .add({ targets: '#hero-name', opacity: [0,1], translateY: [30,0], duration: 800 }, '-=500')
+    .add({ targets: '#hero-sub', opacity: [0,1], translateY: [20,0], duration: 600 }, '-=600')
+    .add({ targets: '#hero-div', opacity: [0,1], duration: 500 }, '-=400')
+    .add({ targets: '#hero-quote', opacity: [0,1], translateY: [20,0], duration: 700 }, '-=300')
+    .add({ targets: '#hero-dates', opacity: [0,1], translateY: [15,0], duration: 600 }, '-=400');
+  // Animate hero bg text
+  anime({ targets: '.hero-bg-text', translateX: [-30, 20], duration: 8000, direction: 'alternate', loop: true, easing: 'easeInOutSine' });
+});
+
+/* ===== SCROLL REVEAL ===== */
+const reveals = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    const el = entry.target;
+    let props = { opacity: [0,1], duration: 700, easing: 'easeOutCubic' };
+    if (el.classList.contains('reveal')) props.translateY = [30, 0];
+    else if (el.classList.contains('reveal-left')) props.translateX = [-40, 0];
+    else if (el.classList.contains('reveal-right')) props.translateX = [40, 0];
+    // stagger siblings in same parent
+    const siblings = Array.from(el.parentElement.querySelectorAll('.reveal, .reveal-left, .reveal-right'));
+    const idx = siblings.indexOf(el);
+    props.delay = idx * 80;
+    anime({ targets: el, ...props });
+    observer.unobserve(el);
+  });
+}, { threshold: 0.15 });
+reveals.forEach(el => observer.observe(el));
+
+/* ===== NAV SCROLL ===== */
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('nav');
+  if (window.scrollY > 80) {
+    nav.style.background = 'rgba(14,10,5,0.97)';
+    nav.style.backdropFilter = 'blur(8px)';
+    nav.style.borderBottom = '1px solid rgba(200,151,58,0.1)';
+  } else {
+    nav.style.background = 'linear-gradient(to bottom, rgba(14,10,5,0.95), transparent)';
+    nav.style.backdropFilter = 'blur(2px)';
+    nav.style.borderBottom = 'none';
+  }
+});
+
+/* ===== CARD HOVER ANIME ===== */
+document.querySelectorAll('.impact-card').forEach(card => {
+  card.addEventListener('mouseenter', () => anime({ targets: card, scale: 1.02, duration: 300, easing: 'easeOutCubic' }));
+  card.addEventListener('mouseleave', () => anime({ targets: card, scale: 1, translateY: 0, duration: 300, easing: 'easeOutCubic' }));
+});
+
+/* ===== PARALLAX BG TEXT ===== */
+window.addEventListener('scroll', () => {
+  const scrollY = window.scrollY;
+  const bgText = document.querySelector('.hero-bg-text');
+  if (bgText) bgText.style.transform = `translate(-50%, calc(-50% + ${scrollY * 0.3}px))`;
+});
+</script>
+</body>
+</html>
